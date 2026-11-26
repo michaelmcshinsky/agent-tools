@@ -26,6 +26,8 @@ lives here.
 | [`mm-workspace-survey`](mm-workspace-survey/SKILL.md) | How the dispatcher enumerates projects under the owner-prefixed layout (for multi-project units), reconstitutes a status report (never caches it upward), and the workspace-level CLAUDE.md gap + workarounds |
 | [`mm-maintenance-sweep`](mm-maintenance-sweep/SKILL.md) | Per-project, read-mostly, non-PR status sweep: stars/forks, issues/PRs split mine vs community vs bots, package downloads, release-due, test run, stale-CLAUDE.md flag. Emit a fresh report every sweep; never cache status into a manager CLAUDE.md |
 | [`mm-local-only-repos`](mm-local-only-repos/SKILL.md) | A repo with no GitHub remote (or not yet git): detect with `git remote` empty, treat blank GitHub columns as expected in survey + sweep, route dispatch to commits + CLAUDE.md instead of issues + PRs, and degrade the sweep to the local axes (release-due via local tags, tests, stale-CLAUDE.md, local-branch cleanup) |
+| [`mm-audit-protocol`](mm-audit-protocol/SKILL.md) | Dispatching an auditor or implementing an audit pass -- the rubric format the auditor expects and the five-phase contract (Orient, Evaluate, Triage, File, Report) it follows |
+| [`mm-audit-remediate-handoff`](mm-audit-remediate-handoff/SKILL.md) | Audit findings are filed as issues and runners need firing -- read the labeled finding-issues, apply `status/in-progress` before dispatch, choose parallel vs sequential |
 
 ### Dispatch
 
@@ -36,6 +38,7 @@ lives here.
 | [`mm-orchestrator-parallelization`](mm-orchestrator-parallelization/SKILL.md) | When to fan out runners vs sequence them (for the parallel-runner shape) |
 | [`mm-orchestration-prompt-template`](mm-orchestration-prompt-template/SKILL.md) | Writing the prompt and wrapping the PR lifecycle when dispatching a runner |
 | [`mm-spiral-diagnosis`](mm-spiral-diagnosis/SKILL.md) | When a dispatched session hangs, produces no output, or seems stuck |
+| [`mm-runner-vs-worker`](mm-runner-vs-worker/SKILL.md) | Deciding whether a subtask gets a runner (full lifecycle) or a worker (bounded edit) -- the decision boundary and the safe composition pattern |
 
 ### Lifecycle
 
@@ -78,6 +81,7 @@ lives here.
 | [`mm-agent-feedback`](mm-agent-feedback/SKILL.md) | When you notice something wrong or suboptimal in a skill or agent definition -- file an issue rather than silently proceeding |
 | [`mm-field-feedback`](mm-field-feedback/SKILL.md) | When a dispatch-time issue surfaces -- wrapper bug, sandbox gap, unexpected behavior -- file a structured issue to close the feedback loop |
 | [`mm-skill-capabilities`](mm-skill-capabilities/SKILL.md) | When authoring or updating a skill -- reference for `allowed-tools` frontmatter and dynamic context injection (`!`command`` syntax) |
+| [`mm-install-cadence`](mm-install-cadence/SKILL.md) | Before dispatching after a batch of merged PRs -- verify `~/.claude/` copies match the repo so stale definitions don't reintroduce removed behaviors |
 
 ## Installation
 
