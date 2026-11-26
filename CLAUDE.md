@@ -30,7 +30,7 @@ Personal customization layer for working with Claude Code:
   `~/.claude/{skills,agents}/` for Claude Code auto-discovery.
 
 The repo is a curated convention -- one way to use Claude Code,
-not THE way. Skills and agent bodies are Task-tool-centric; they
+not THE way. Skills and agent bodies are Agent-tool-centric; they
 also work under `claude -p` (or any wrapper) for headless use.
 
 Repo: <https://github.com/joshrotenberg/agent-tools> (private).
@@ -103,15 +103,19 @@ agent-tools/
     ├── # Orchestration model
     ├── mm-durable-context/                       # what state survives a session
     ├── mm-orchestration-patterns/                # units of work + execution shapes
-    ├── mm-workflow-basics/                       # Workflow tool vs Task tool (50+)
+    ├── mm-workflow-basics/                       # Workflow tool vs Agent tool (50+)
     ├── mm-non-pr-output-conventions/             # where non-PR output lands
     ├── mm-triage/                                # label the open-issue queue
     ├── mm-workspace-survey/                      # how dispatcher finds projects
+    ├── mm-workspace-layout/                      # canonical owner-prefixed repo layout
+    ├── mm-maintenance-sweep/                     # per-project read-mostly status sweep
+    ├── mm-local-only-repos/                      # repos with no GitHub remote
+    ├── mm-work-reports/                          # plan report + completion report shapes
     ├── mm-audit-protocol/                        # rubric + 5-phase auditor contract
     ├── mm-audit-remediate-handoff/               # findings → per-finding runners
     │
     ├── # Dispatch
-    ├── mm-dispatch-options/                      # Task tool / claude -p trade-offs
+    ├── mm-dispatch-options/                      # Agent tool / claude -p trade-offs
     ├── mm-dispatch-wait-react/                   # background + notification, not polling
     ├── mm-orchestrator-parallelization/          # fan-out heuristics
     ├── mm-orchestration-prompt-template/         # how to write the runner prompt
@@ -130,10 +134,15 @@ agent-tools/
     │
     ├── # Git + tooling hygiene
     ├── mm-issue-pr-conventions/                  # naming, label taxonomy, claim protocol
-    ├── mm-work-reports/                          # plan report + completion report shapes
     ├── mm-git-branch-pr-workflow/                # branch + PR discipline
     ├── mm-git-fix-pr-branching/                  # branch off main, not off open PR
     ├── mm-heredoc-backticks/                     # gh issue/PR body formatting
+    ├── mm-github-authoring/                      # issue/PR/commit structure + voice
+    ├── mm-vhs-terminal-recordings/               # README screenshots + demo GIFs via vhs
+    │
+    ├── # Communication
+    ├── mm-wrapitup/                              # default communication protocol
+    ├── mm-status-cards/                          # issue/PR status cards + choice popups
     │
     └── # Meta
     ├── mm-agent-feedback/                        # file an issue on a bad skill/agent
@@ -142,7 +151,7 @@ agent-tools/
     └── mm-install-cadence/                       # re-install after merged PRs
 ```
 
-29 skills + 5 agents + repo files. Skills are categorized in
+36 skills + 5 agents + repo files. Skills are categorized in
 `skills/README.md` (visible there).
 
 ## Decisions log
@@ -332,13 +341,13 @@ skill covers ONE thing well:
 
 Target: 50-200 lines per skill, depending on complexity.
 
-### Dispatch phrasing (Task-tool-centric)
+### Dispatch phrasing (Agent-tool-centric)
 
-The Task tool is the assumed dispatch mechanism (`isolation:
+The Agent tool is the assumed dispatch mechanism (`isolation:
 "worktree"` for same-repo file work, `run_in_background` + notify
 for async). Keep process guidance mechanism-neutral where that
 costs no clarity -- "the dispatched session" reads fine whether
-it's a Task subagent or a `claude -p` process. Mention alternatives
+it's an Agent subagent or a `claude -p` process. Mention alternatives
 (`claude -p` for genuine headless automation; roba if you use it)
 only where actually relevant, not as co-equal defaults. Don't bend
 bodies to feature roba -- that hedging is what #206 walked back.
@@ -432,21 +441,15 @@ priority hints that the filesystem can't express).
 
 ### Runner/worker branch contamination (#209-#213)
 
-Four open findings about concurrent agents in shared checkouts or
-during branch navigation: (#209) stray commit from one runner
-landed in another runner's squash merge; (#210) worker accidentally
-switched branches mid-dispatch and contaminated an unrelated PR;
-(#212) parallel runners in a shared checkout can cross-contaminate
-branches; (#213) git stash during branch navigation risks committing
-to the wrong branch. Likely produces a new skill or additions to
-runner/worker bodies. CI flatten ripple (#211) has PR #214 open.
-
-### Sandbox write-gate (#217-#218)
-
-`mm-sandbox-preflight` misses write-gate blocks -- needs a Step 0
-write probe (#217). `mm-orchestration-prompt-template` also needs
-write-gate halt caveat, worktree isolation note, and single-commit
-reminder (#218). Both open.
+Mostly resolved. (#209/#210/#213) worker.md now prohibits `git
+stash`, asserts `git branch --show-current` before every `git
+add`/`git commit`, and all docs mandate `isolation: "worktree"`
+for same-repo file-mutating dispatches (#226). (#211) the flatten
+ripples were fixed in #214 (`count-tokens.sh` globs `agents/*.md`,
+stale `AGENT.md`/parent-dir refs removed). Still open upstream:
+(#212) concurrent runners in a *shared* checkout can still
+cross-contaminate branches -- the mitigation is policy (always
+dispatch with worktree isolation), not a platform guarantee.
 
 ### New agents proposed (#200, #215, #216)
 
@@ -459,14 +462,14 @@ reminder (#218). Both open.
 
 ## Relationship to roba
 
-As of #206, agent-tools is **Task-tool-centric** -- roba is no longer
-a featured dispatch mechanism (desktop + the Task tool absorbed its
+As of #206, agent-tools is **Agent-tool-centric** -- roba is no longer
+a featured dispatch mechanism (desktop + the Agent tool absorbed its
 niche; see the 2026-06-04 decisions-log entry). roba remains a
 separate, independent tool:
 
 - agent-tools agents can still be driven via `roba --agent <name>`
   if you choose to (roba's `--agent NAME` flag is generic) -- but the
-  docs assume the Task tool, not roba.
+  docs assume the Agent tool, not roba.
 - roba does NOT know about agent-tools; it's purely mechanical.
   Bumping one repo doesn't bump the other.
 
@@ -478,7 +481,7 @@ app (and claude.ai/code) is the same engine sharing the same
 split (2026-06-04):
 
 **Ports clean.** Skills (same `~/.claude/skills/` discovery),
-settings.json / hooks / permissions, and the Task-tool dispatch
+settings.json / hooks / permissions, and the Agent-tool dispatch
 family (`dispatcher → runner → worker`, `auditor`, `reviewer`,
 with `isolation: "worktree"`). Single-project `dispatcher →
 runner` work is at parity.
