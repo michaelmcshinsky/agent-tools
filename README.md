@@ -34,7 +34,7 @@ claude --agent dispatcher
 
 In this mode the dispatcher reads your GitHub issue queue, decides execution
 shape, and fires runners. Runners dispatch workers that branch, edit files, open
-PRs, watch CI, and merge — the whole pipeline runs unattended until the queue is
+PRs, watch CI, and merge -- the whole pipeline runs unattended until the queue is
 worked. Turn it on deliberately, per session; it is the escalation, not the
 standing mode.
 
@@ -91,7 +91,7 @@ graph LR
 
 The `mm-field-feedback` and `mm-agent-feedback` skills file GitHub issues automatically
 when agents encounter problems during dispatch. `@dispatcher triage open issues`
-labels and prioritizes them. You then work that queue on your next check-in —
+labels and prioritizes them. You then work that queue on your next check-in --
 hand-dispatching the fixes you choose, or, when the backlog warrants it, opting
 into the autonomous loop above to let runners work it unattended. Either way the
 loop closes; what varies is whether you drive each hop or let the queue do it.

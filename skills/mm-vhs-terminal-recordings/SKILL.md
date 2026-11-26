@@ -29,7 +29,7 @@ docs/
 ```
 
 For a Rust crate, exclude `docs/` from the package (`exclude = ["/docs"]` in
-`Cargo.toml`) — a few hundred KB of GIF has no business in a `.crate`. Then
+`Cargo.toml`) -- a few hundred KB of GIF has no business in a `.crate`. Then
 the README's images must use **absolute** URLs
 (`https://raw.githubusercontent.com/<owner>/<repo>/main/docs/media/hero.gif`)
 or they render broken on crates.io and docs.rs. Prose links can stay relative;
@@ -41,7 +41,7 @@ they resolve on the forge, which is where people click them.
 cargo build --release && vhs docs/tapes/hero.tape
 ```
 
-Drive `./target/release/<bin>`, not `cargo run` — the tape would record
+Drive `./target/release/<bin>`, not `cargo run` -- the tape would record
 Cargo's build output. If the tape shells out to the binary by name, put it on
 `PATH` for the run:
 
@@ -108,7 +108,7 @@ Screenshot docs/media/describe.png
 Point both at the same `.png` and vhs turns your screenshot path into a folder
 of several hundred `frame-cursor-00001.png` files.
 
-Also quote any path with slashes in `Output` — an unquoted `/tmp/x.gif` fails
+Also quote any path with slashes in `Output` -- an unquoted `/tmp/x.gif` fails
 to parse.
 
 ### 2. `Screenshot` on the last line writes nothing
@@ -132,7 +132,7 @@ Type "say \"hi\""     # parser error: Invalid command: \
 Type 'say "hi"'       # correct: swap the outer quotes
 ```
 
-Same for `$?` and friends inside a double-quoted `Type` — wrap the whole thing
+Same for `$?` and friends inside a double-quoted `Type` -- wrap the whole thing
 in single quotes instead of escaping.
 
 ### 4. Shell history makes the recording depend on your machine
@@ -159,7 +159,7 @@ Wrapped output looks broken in a README. Measure first:
 ```
 
 At `FontSize 16`, `Width 1180` gives roughly 118 columns. If the output does
-not fit at ~100, that is a signal it is too wide for ordinary terminals too —
+not fit at ~100, that is a signal it is too wide for ordinary terminals too --
 fix the program, not the recording.
 
 ## Verify by looking, not by assuming
