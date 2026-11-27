@@ -46,7 +46,7 @@ run_test() {
     local output
     local exit_code=0
 
-    output=$(echo "$prompt" | claude -p --agent "$agent" --print 2>&1) || exit_code=$?
+    output=$(echo "$prompt" | claude -p --agent "$agent" 2>&1) || exit_code=$?
 
     if [ "$exit_code" -ne 0 ]; then
         echo "[FAIL] $agent: claude exited with code $exit_code"
